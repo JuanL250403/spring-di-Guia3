@@ -48,5 +48,4 @@ class MovieServiceTest {
         final Exception exception = assertThrows(NoSuchElementException.class, () -> movieService.findMovieById(fakeId));
         assertEquals(expectedErrorMessage, exception.getMessage());
     }
-
 }

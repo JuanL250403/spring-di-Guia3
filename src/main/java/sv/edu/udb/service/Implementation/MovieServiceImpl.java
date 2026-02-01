@@ -1,6 +1,7 @@
 //Juan Manuel Leiva Montes LM250403
 package sv.edu.udb.service.Implementation;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -15,16 +16,14 @@ import java.util.Objects;
 
 @Getter
 @Service
+@RequiredArgsConstructor
 public class MovieServiceImpl implements MovieService {
 
-    private MovieRepository movieRepository;
-    @Autowired
-    public void setMovieRepository(final MovieRepository movieRepository) {
-        this.movieRepository = Objects.requireNonNull(movieRepository);
-    }
+    @NonNull
+    private final MovieRepository movieRepository;
     @Override
     public Movie findMovieById(final Long id) {
         return movieRepository.findMovieById(id);
     }
-
+    
 }
