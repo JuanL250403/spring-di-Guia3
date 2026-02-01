@@ -16,14 +16,16 @@ import java.util.Objects;
 
 @Getter
 @Service
-@RequiredArgsConstructor
 public class MovieServiceImpl implements MovieService {
 
-    @NonNull
     private final MovieRepository movieRepository;
+    public MovieServiceImpl(final MovieRepository movieRepository) {
+        this.movieRepository = Objects.requireNonNull(movieRepository);
+    }
     @Override
     public Movie findMovieById(final Long id) {
         return movieRepository.findMovieById(id);
     }
-    
+
+
 }
