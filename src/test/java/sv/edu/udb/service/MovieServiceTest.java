@@ -1,3 +1,5 @@
+//Juan Manuel Leiva Montes LM250403
+
 package sv.edu.udb.service;
 
 import org.junit.jupiter.api.Test;
@@ -6,11 +8,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import sv.edu.udb.repository.domain.Movie;
 import sv.edu.udb.service.Implementation.MovieServiceImpl;
 
+import java.time.Duration;
 import java.util.NoSuchElementException;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class MovieServiceTest {
@@ -46,4 +48,5 @@ class MovieServiceTest {
         final Exception exception = assertThrows(NoSuchElementException.class, () -> movieService.findMovieById(fakeId));
         assertEquals(expectedErrorMessage, exception.getMessage());
     }
+
 }
